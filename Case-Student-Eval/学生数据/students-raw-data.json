@@ -1,0 +1,699 @@
+{
+  "classInfo": {
+    "school": "希望小学",
+    "className": "五年级（2）班",
+    "semester": "2024-2025学年第一学期",
+    "teacher": "李老师",
+    "totalStudents": 12
+  },
+  "students": [
+    {
+      "id": "2024001",
+      "name": "张小明",
+      "gender": "男",
+      "birthDate": "2013-05-12",
+      "role": null,
+      "interests": ["编程", "围棋", "乐高"],
+      "awards": ["校数学竞赛二等奖"],
+      "attendance": {
+        "totalDays": 100,
+        "absences": 2,
+        "lateArrivals": 0,
+        "sickLeaves": 2,
+        "personalLeaves": 0
+      },
+      "homework": {
+        "totalAssignments": 120,
+        "submitted": 118,
+        "excellentCount": 85,
+        "goodCount": 28,
+        "passCount": 5,
+        "missedCount": 2
+      },
+      "examScores": {
+        "lastSemesterFinal": { "chinese": 88, "math": 91, "english": 85, "science": 87, "pe": 82, "art": 85 },
+        "thisSemesterMidterm": { "chinese": 90, "math": 93, "english": 86, "science": 88, "pe": 84, "art": 86 },
+        "thisSemesterFinal": { "chinese": 92, "math": 95, "english": 88, "science": 90, "pe": 85, "art": 88 },
+        "unitTests": {
+          "chinese": [85, 88, 90, 92],
+          "math": [92, 94, 93, 96],
+          "english": [82, 85, 86, 88]
+        }
+      },
+      "classroomBehavior": {
+        "voluntaryAnswers": 45,
+        "calledAnswers": 12,
+        "correctRate": 0.88,
+        "focusLevel": "高",
+        "noteQuality": "优秀",
+        "groupParticipation": "一般"
+      },
+      "teacherObservations": [
+        "数学课上思维活跃，解题思路清晰，经常能想到多种解法",
+        "语文课朗读流利但缺乏感情，作文结构完整但文采一般",
+        "英语听力较好，但口语表达略显紧张",
+        "科学实验动手能力强，观察记录详细",
+        "课间喜欢独自看书或玩魔方，较少参与集体游戏",
+        "与同桌配合默契，但小组讨论时发言较少"
+      ],
+      "specialEvents": [
+        {"date": "2024-10-15", "event": "数学竞赛获二等奖"},
+        {"date": "2024-11-20", "event": "主动帮助王大力补习数学"}
+      ],
+      "parentFeedback": "孩子在家喜欢研究数学题，希望能多培养社交能力"
+    },
+    {
+      "id": "2024002",
+      "name": "李小红",
+      "gender": "女",
+      "birthDate": "2013-08-23",
+      "role": "语文课代表",
+      "interests": ["阅读", "绘画", "写作"],
+      "awards": ["校作文比赛一等奖", "绘画展优秀奖"],
+      "attendance": {
+        "totalDays": 100,
+        "absences": 0,
+        "lateArrivals": 0,
+        "sickLeaves": 0,
+        "personalLeaves": 0
+      },
+      "homework": {
+        "totalAssignments": 120,
+        "submitted": 120,
+        "excellentCount": 102,
+        "goodCount": 16,
+        "passCount": 2,
+        "missedCount": 0
+      },
+      "examScores": {
+        "lastSemesterFinal": { "chinese": 93, "math": 85, "english": 94, "science": 82, "pe": 88, "art": 93 },
+        "thisSemesterMidterm": { "chinese": 94, "math": 86, "english": 95, "science": 84, "pe": 89, "art": 94 },
+        "thisSemesterFinal": { "chinese": 95, "math": 88, "english": 96, "science": 85, "pe": 90, "art": 95 },
+        "unitTests": {
+          "chinese": [94, 95, 93, 96],
+          "math": [84, 86, 85, 88],
+          "english": [93, 95, 94, 96]
+        }
+      },
+      "classroomBehavior": {
+        "voluntaryAnswers": 62,
+        "calledAnswers": 8,
+        "correctRate": 0.92,
+        "focusLevel": "高",
+        "noteQuality": "优秀",
+        "groupParticipation": "积极"
+      },
+      "teacherObservations": [
+        "语文理解能力强，作文文笔优美，经常被当作范文朗读",
+        "英语发音标准，口语流利，主动与外教交流",
+        "数学计算准确但应用题分析有时不够深入",
+        "美术课有创意，色彩搭配协调，作品多次展出",
+        "性格开朗，乐于帮助同学，班级活动积极参与",
+        "担任课代表工作认真负责，及时收发作业"
+      ],
+      "specialEvents": [
+        {"date": "2024-09-28", "event": "作文《秋天的校园》获一等奖"},
+        {"date": "2024-11-10", "event": "组织班级读书分享会"},
+        {"date": "2024-12-05", "event": "帮助杨浩然辅导语文"}
+      ],
+      "parentFeedback": "孩子热爱阅读，希望数学能再提高一些"
+    },
+    {
+      "id": "2024003",
+      "name": "王大力",
+      "gender": "男",
+      "birthDate": "2013-03-08",
+      "role": "体育委员",
+      "interests": ["足球", "篮球", "科学实验"],
+      "awards": ["校运动会100米第一名", "科技节小发明三等奖"],
+      "attendance": {
+        "totalDays": 100,
+        "absences": 3,
+        "lateArrivals": 5,
+        "sickLeaves": 2,
+        "personalLeaves": 1
+      },
+      "homework": {
+        "totalAssignments": 120,
+        "submitted": 108,
+        "excellentCount": 35,
+        "goodCount": 45,
+        "passCount": 20,
+        "missedCount": 12
+      },
+      "examScores": {
+        "lastSemesterFinal": { "chinese": 72, "math": 88, "english": 68, "science": 91, "pe": 96, "art": 70 },
+        "thisSemesterMidterm": { "chinese": 75, "math": 90, "english": 72, "science": 93, "pe": 97, "art": 71 },
+        "thisSemesterFinal": { "chinese": 78, "math": 92, "english": 75, "science": 95, "pe": 98, "art": 72 },
+        "unitTests": {
+          "chinese": [70, 72, 75, 78],
+          "math": [86, 89, 91, 93],
+          "english": [65, 68, 72, 74]
+        }
+      },
+      "classroomBehavior": {
+        "voluntaryAnswers": 25,
+        "calledAnswers": 30,
+        "correctRate": 0.65,
+        "focusLevel": "中",
+        "noteQuality": "一般",
+        "groupParticipation": "积极"
+      },
+      "teacherObservations": [
+        "体育课表现突出，是班级运动主力",
+        "科学课动手能力强，对实验充满热情",
+        "数学理解力不错，但计算时容易粗心",
+        "语文阅读速度慢，作文字数常常不够",
+        "英语单词记忆困难，听力和口语较弱",
+        "性格直爽，有正义感，但上课有时会讲话",
+        "担任体育委员，组织能力强"
+      ],
+      "specialEvents": [
+        {"date": "2024-09-20", "event": "运动会100米获第一名"},
+        {"date": "2024-10-25", "event": "因上课讲话被提醒3次"},
+        {"date": "2024-11-15", "event": "科学小发明「自动浇水器」获奖"},
+        {"date": "2024-12-10", "event": "英语单词测试不及格"}
+      ],
+      "parentFeedback": "孩子好动，坐不住，希望能提高文化课成绩"
+    },
+    {
+      "id": "2024004",
+      "name": "陈思雨",
+      "gender": "女",
+      "birthDate": "2013-11-15",
+      "role": null,
+      "interests": ["钢琴", "阅读", "手工"],
+      "awards": ["钢琴八级证书"],
+      "attendance": {
+        "totalDays": 100,
+        "absences": 1,
+        "lateArrivals": 1,
+        "sickLeaves": 1,
+        "personalLeaves": 0
+      },
+      "homework": {
+        "totalAssignments": 120,
+        "submitted": 119,
+        "excellentCount": 78,
+        "goodCount": 35,
+        "passCount": 6,
+        "missedCount": 1
+      },
+      "examScores": {
+        "lastSemesterFinal": { "chinese": 92, "math": 89, "english": 91, "science": 86, "pe": 80, "art": 88 },
+        "thisSemesterMidterm": { "chinese": 93, "math": 90, "english": 92, "science": 87, "pe": 81, "art": 89 },
+        "thisSemesterFinal": { "chinese": 94, "math": 91, "english": 93, "science": 88, "pe": 82, "art": 90 },
+        "unitTests": {
+          "chinese": [91, 93, 92, 94],
+          "math": [88, 90, 89, 91],
+          "english": [90, 92, 91, 93]
+        }
+      },
+      "classroomBehavior": {
+        "voluntaryAnswers": 15,
+        "calledAnswers": 25,
+        "correctRate": 0.90,
+        "focusLevel": "高",
+        "noteQuality": "优秀",
+        "groupParticipation": "被动"
+      },
+      "teacherObservations": [
+        "学习认真刻苦，笔记整理得非常工整",
+        "各科成绩均衡，没有明显短板",
+        "性格内向安静，很少主动发言",
+        "点名回答时声音较小，但答案通常正确",
+        "课间常常独自看书或练习钢琴谱",
+        "小组讨论时倾听多于发言",
+        "体育课不太积极，跑步时常落在后面"
+      ],
+      "specialEvents": [
+        {"date": "2024-10-20", "event": "在班会上演奏钢琴获掌声"},
+        {"date": "2024-11-08", "event": "小组汇报时由其他组员代为发言"}
+      ],
+      "parentFeedback": "孩子比较害羞，希望老师能多给她发言机会"
+    },
+    {
+      "id": "2024005",
+      "name": "刘子轩",
+      "gender": "男",
+      "birthDate": "2013-07-20",
+      "role": null,
+      "interests": ["数学", "编程", "象棋"],
+      "awards": ["区数学竞赛一等奖"],
+      "attendance": {
+        "totalDays": 100,
+        "absences": 5,
+        "lateArrivals": 8,
+        "sickLeaves": 3,
+        "personalLeaves": 2
+      },
+      "homework": {
+        "totalAssignments": 120,
+        "submitted": 105,
+        "excellentCount": 55,
+        "goodCount": 30,
+        "passCount": 15,
+        "missedCount": 15
+      },
+      "examScores": {
+        "lastSemesterFinal": { "chinese": 78, "math": 94, "english": 72, "science": 92, "pe": 85, "art": 72 },
+        "thisSemesterMidterm": { "chinese": 80, "math": 95, "english": 75, "science": 93, "pe": 86, "art": 73 },
+        "thisSemesterFinal": { "chinese": 82, "math": 96, "english": 78, "science": 94, "pe": 88, "art": 75 },
+        "unitTests": {
+          "chinese": [75, 78, 80, 82],
+          "math": [95, 97, 94, 98],
+          "english": [70, 73, 75, 78]
+        }
+      },
+      "classroomBehavior": {
+        "voluntaryAnswers": 35,
+        "calledAnswers": 15,
+        "correctRate": 0.82,
+        "focusLevel": "中",
+        "noteQuality": "一般",
+        "groupParticipation": "一般"
+      },
+      "teacherObservations": [
+        "数学天赋极高，能快速找到最优解法",
+        "对数学和编程有强烈兴趣，课间常研究难题",
+        "语文作文内容空洞，缺乏细节描写",
+        "英语学习态度不够积极，单词常忘记背",
+        "时间观念较弱，经常迟到或漏交作业",
+        "上课时若对内容不感兴趣会走神",
+        "与志同道合的同学交流很多，其他同学较少"
+      ],
+      "specialEvents": [
+        {"date": "2024-09-15", "event": "因迟到被批评"},
+        {"date": "2024-10-28", "event": "区数学竞赛获一等奖"},
+        {"date": "2024-11-25", "event": "连续一周未交英语作业"},
+        {"date": "2024-12-12", "event": "帮助老师用编程做成绩统计"}
+      ],
+      "parentFeedback": "孩子对不感兴趣的学科不愿学，需要引导"
+    },
+    {
+      "id": "2024006",
+      "name": "周雨萱",
+      "gender": "女",
+      "birthDate": "2013-02-14",
+      "role": "班长",
+      "interests": ["阅读", "演讲", "舞蹈"],
+      "awards": ["校三好学生", "英语演讲比赛第一名", "优秀班干部"],
+      "attendance": {
+        "totalDays": 100,
+        "absences": 0,
+        "lateArrivals": 0,
+        "sickLeaves": 0,
+        "personalLeaves": 0
+      },
+      "homework": {
+        "totalAssignments": 120,
+        "submitted": 120,
+        "excellentCount": 115,
+        "goodCount": 5,
+        "passCount": 0,
+        "missedCount": 0
+      },
+      "examScores": {
+        "lastSemesterFinal": { "chinese": 96, "math": 92, "english": 95, "science": 90, "pe": 83, "art": 91 },
+        "thisSemesterMidterm": { "chinese": 97, "math": 93, "english": 96, "science": 91, "pe": 84, "art": 92 },
+        "thisSemesterFinal": { "chinese": 98, "math": 94, "english": 97, "science": 92, "pe": 85, "art": 93 },
+        "unitTests": {
+          "chinese": [96, 97, 98, 97],
+          "math": [92, 93, 94, 95],
+          "english": [95, 96, 97, 96]
+        }
+      },
+      "classroomBehavior": {
+        "voluntaryAnswers": 75,
+        "calledAnswers": 5,
+        "correctRate": 0.96,
+        "focusLevel": "高",
+        "noteQuality": "优秀",
+        "groupParticipation": "积极"
+      },
+      "teacherObservations": [
+        "各科成绩优异，是班级学习的榜样",
+        "语文功底扎实，作文经常被评为范文",
+        "英语口语流利自然，敢于表达",
+        "担任班长工作尽职尽责，同学信服",
+        "组织能力强，班级活动安排得井井有条",
+        "对自己要求严格，有时对同学也较严厉",
+        "体育课不是特别积极，长跑较吃力"
+      ],
+      "specialEvents": [
+        {"date": "2024-09-10", "event": "当选班长"},
+        {"date": "2024-10-30", "event": "英语演讲比赛获第一名"},
+        {"date": "2024-11-18", "event": "组织班级义卖活动"},
+        {"date": "2024-12-20", "event": "因作业检查过严与同学发生小摩擦"}
+      ],
+      "parentFeedback": "孩子学习很自觉，但压力有点大，希望能放松些"
+    },
+    {
+      "id": "2024007",
+      "name": "杨浩然",
+      "gender": "男",
+      "birthDate": "2013-09-30",
+      "role": null,
+      "interests": ["篮球", "画漫画", "游戏"],
+      "awards": [],
+      "attendance": {
+        "totalDays": 100,
+        "absences": 4,
+        "lateArrivals": 6,
+        "sickLeaves": 2,
+        "personalLeaves": 2
+      },
+      "homework": {
+        "totalAssignments": 120,
+        "submitted": 100,
+        "excellentCount": 15,
+        "goodCount": 35,
+        "passCount": 40,
+        "missedCount": 20
+      },
+      "examScores": {
+        "lastSemesterFinal": { "chinese": 70, "math": 75, "english": 65, "science": 80, "pe": 93, "art": 85 },
+        "thisSemesterMidterm": { "chinese": 72, "math": 78, "english": 68, "science": 82, "pe": 94, "art": 86 },
+        "thisSemesterFinal": { "chinese": 75, "math": 80, "english": 72, "science": 85, "pe": 95, "art": 88 },
+        "unitTests": {
+          "chinese": [68, 70, 73, 75],
+          "math": [72, 76, 78, 80],
+          "english": [62, 65, 68, 70]
+        }
+      },
+      "classroomBehavior": {
+        "voluntaryAnswers": 18,
+        "calledAnswers": 35,
+        "correctRate": 0.55,
+        "focusLevel": "低",
+        "noteQuality": "较差",
+        "groupParticipation": "积极"
+      },
+      "teacherObservations": [
+        "性格开朗活泼，人缘很好",
+        "上课注意力不集中，经常走神或小动作",
+        "作业经常忘记带或忘记做",
+        "体育课非常积极，篮球打得好",
+        "美术课有创意，漫画画得有模有样",
+        "语文英语基础薄弱，阅读理解困难",
+        "喜欢说笑活跃气氛，有时影响课堂纪律"
+      ],
+      "specialEvents": [
+        {"date": "2024-09-25", "event": "因课堂说笑被批评"},
+        {"date": "2024-10-18", "event": "数学小测不及格"},
+        {"date": "2024-11-05", "event": "漫画作品被美术老师表扬"},
+        {"date": "2024-11-28", "event": "连续三天忘带作业"},
+        {"date": "2024-12-15", "event": "在李小红帮助下语文有进步"}
+      ],
+      "parentFeedback": "孩子太贪玩，自觉性差，需要老师多督促"
+    },
+    {
+      "id": "2024008",
+      "name": "吴欣怡",
+      "gender": "女",
+      "birthDate": "2013-04-18",
+      "role": "美术课代表",
+      "interests": ["绘画", "手工", "看动漫"],
+      "awards": ["校绘画比赛一等奖", "手工作品展最佳创意奖"],
+      "attendance": {
+        "totalDays": 100,
+        "absences": 2,
+        "lateArrivals": 2,
+        "sickLeaves": 2,
+        "personalLeaves": 0
+      },
+      "homework": {
+        "totalAssignments": 120,
+        "submitted": 115,
+        "excellentCount": 70,
+        "goodCount": 35,
+        "passCount": 8,
+        "missedCount": 5
+      },
+      "examScores": {
+        "lastSemesterFinal": { "chinese": 88, "math": 82, "english": 89, "science": 80, "pe": 85, "art": 95 },
+        "thisSemesterMidterm": { "chinese": 89, "math": 84, "english": 90, "science": 82, "pe": 86, "art": 96 },
+        "thisSemesterFinal": { "chinese": 90, "math": 86, "english": 91, "science": 84, "pe": 88, "art": 96 },
+        "unitTests": {
+          "chinese": [87, 88, 90, 89],
+          "math": [80, 82, 84, 86],
+          "english": [88, 89, 90, 91]
+        }
+      },
+      "classroomBehavior": {
+        "voluntaryAnswers": 28,
+        "calledAnswers": 18,
+        "correctRate": 0.82,
+        "focusLevel": "中",
+        "noteQuality": "良好",
+        "groupParticipation": "积极"
+      },
+      "teacherObservations": [
+        "美术天赋出众，作品极具创意",
+        "性格温和友善，与同学相处融洽",
+        "语文英语表达能力不错",
+        "数学计算时容易出错，逻辑推理需加强",
+        "科学实验操作不够细心",
+        "有时会在课本上涂鸦，但不影响学习",
+        "担任美术课代表，工作热情"
+      ],
+      "specialEvents": [
+        {"date": "2024-09-30", "event": "绘画比赛获一等奖"},
+        {"date": "2024-11-10", "event": "为班级设计板报"},
+        {"date": "2024-12-01", "event": "手工作品获最佳创意奖"}
+      ],
+      "parentFeedback": "孩子很有艺术天赋，希望学业也能更上一层楼"
+    },
+    {
+      "id": "2024009",
+      "name": "赵天宇",
+      "gender": "男",
+      "birthDate": "2013-12-05",
+      "role": null,
+      "interests": ["科学实验", "跑步", "看科普书"],
+      "awards": [],
+      "attendance": {
+        "totalDays": 100,
+        "absences": 4,
+        "lateArrivals": 3,
+        "sickLeaves": 3,
+        "personalLeaves": 1
+      },
+      "homework": {
+        "totalAssignments": 120,
+        "submitted": 110,
+        "excellentCount": 45,
+        "goodCount": 45,
+        "passCount": 15,
+        "missedCount": 10
+      },
+      "examScores": {
+        "lastSemesterFinal": { "chinese": 78, "math": 82, "english": 75, "science": 85, "pe": 88, "art": 76 },
+        "thisSemesterMidterm": { "chinese": 80, "math": 85, "english": 78, "science": 88, "pe": 90, "art": 78 },
+        "thisSemesterFinal": { "chinese": 84, "math": 89, "english": 82, "science": 91, "pe": 92, "art": 80 },
+        "unitTests": {
+          "chinese": [76, 79, 82, 84],
+          "math": [80, 84, 87, 89],
+          "english": [73, 76, 79, 82]
+        }
+      },
+      "classroomBehavior": {
+        "voluntaryAnswers": 30,
+        "calledAnswers": 20,
+        "correctRate": 0.75,
+        "focusLevel": "中",
+        "noteQuality": "良好",
+        "groupParticipation": "积极"
+      },
+      "teacherObservations": [
+        "本学期进步明显，学习态度有很大改善",
+        "对科学实验充满热情，观察细致",
+        "体育课积极参与，长跑耐力好",
+        "语文作文缺乏文采，但条理清晰",
+        "英语单词背诵有进步，但语法还需加强",
+        "数学成绩进步较大，说明有学习潜力",
+        "有竞争意识，同学进步会激励他更努力"
+      ],
+      "specialEvents": [
+        {"date": "2024-09-18", "event": "数学单元测试从80提高到89"},
+        {"date": "2024-10-22", "event": "科学实验课表现出色被表扬"},
+        {"date": "2024-11-30", "event": "期末复习认真，主动找老师答疑"}
+      ],
+      "parentFeedback": "孩子这学期进步很大，希望能保持下去"
+    },
+    {
+      "id": "2024010",
+      "name": "孙雅琪",
+      "gender": "女",
+      "birthDate": "2013-06-28",
+      "role": null,
+      "interests": ["朗诵", "唱歌", "看书"],
+      "awards": ["校朗诵比赛二等奖"],
+      "attendance": {
+        "totalDays": 100,
+        "absences": 2,
+        "lateArrivals": 1,
+        "sickLeaves": 2,
+        "personalLeaves": 0
+      },
+      "homework": {
+        "totalAssignments": 120,
+        "submitted": 118,
+        "excellentCount": 75,
+        "goodCount": 35,
+        "passCount": 6,
+        "missedCount": 2
+      },
+      "examScores": {
+        "lastSemesterFinal": { "chinese": 91, "math": 87, "english": 93, "science": 84, "pe": 82, "art": 89 },
+        "thisSemesterMidterm": { "chinese": 92, "math": 88, "english": 94, "science": 85, "pe": 83, "art": 90 },
+        "thisSemesterFinal": { "chinese": 93, "math": 90, "english": 95, "science": 87, "pe": 84, "art": 91 },
+        "unitTests": {
+          "chinese": [90, 92, 93, 93],
+          "math": [86, 88, 89, 90],
+          "english": [92, 93, 94, 95]
+        }
+      },
+      "classroomBehavior": {
+        "voluntaryAnswers": 40,
+        "calledAnswers": 12,
+        "correctRate": 0.88,
+        "focusLevel": "高",
+        "noteQuality": "优秀",
+        "groupParticipation": "积极"
+      },
+      "teacherObservations": [
+        "语言表达能力出色，朗读声情并茂",
+        "英语口语发音好，喜欢用英语交流",
+        "语文作文情感丰富，描写生动",
+        "数学应用题有时思路不够清晰",
+        "科学理论理解好，但实验操作需加强",
+        "性格热情大方，经常主持班级活动",
+        "待人真诚，是同学们的好朋友"
+      ],
+      "specialEvents": [
+        {"date": "2024-10-01", "event": "主持国庆班会"},
+        {"date": "2024-11-08", "event": "朗诵比赛获二等奖"},
+        {"date": "2024-12-18", "event": "主持班级元旦联欢会"}
+      ],
+      "parentFeedback": "孩子活泼开朗，语言类学得好，希望理科能加强"
+    },
+    {
+      "id": "2024011",
+      "name": "黄俊杰",
+      "gender": "男",
+      "birthDate": "2013-01-10",
+      "role": null,
+      "interests": ["篮球", "看NBA", "打游戏"],
+      "awards": ["班级篮球赛MVP"],
+      "attendance": {
+        "totalDays": 100,
+        "absences": 6,
+        "lateArrivals": 9,
+        "sickLeaves": 3,
+        "personalLeaves": 3
+      },
+      "homework": {
+        "totalAssignments": 120,
+        "submitted": 98,
+        "excellentCount": 20,
+        "goodCount": 35,
+        "passCount": 35,
+        "missedCount": 22
+      },
+      "examScores": {
+        "lastSemesterFinal": { "chinese": 72, "math": 78, "english": 62, "science": 84, "pe": 95, "art": 75 },
+        "thisSemesterMidterm": { "chinese": 74, "math": 80, "english": 65, "science": 86, "pe": 95, "art": 76 },
+        "thisSemesterFinal": { "chinese": 76, "math": 83, "english": 70, "science": 88, "pe": 96, "art": 78 },
+        "unitTests": {
+          "chinese": [70, 72, 74, 76],
+          "math": [75, 78, 81, 83],
+          "english": [58, 62, 65, 68]
+        }
+      },
+      "classroomBehavior": {
+        "voluntaryAnswers": 12,
+        "calledAnswers": 38,
+        "correctRate": 0.52,
+        "focusLevel": "低",
+        "noteQuality": "较差",
+        "groupParticipation": "积极"
+      },
+      "teacherObservations": [
+        "体育能力突出，是篮球队核心球员",
+        "性格豪爽，有组织能力，球队里是领袖",
+        "英语基础非常薄弱，上课听不懂跟不上",
+        "语文阅读理解能力不足，作文离题",
+        "上课容易分心，经常趴桌子或看窗外",
+        "作业应付了事，字迹潦草",
+        "对学习缺乏兴趣，但对喜欢的事很专注"
+      ],
+      "specialEvents": [
+        {"date": "2024-09-12", "event": "篮球赛获MVP"},
+        {"date": "2024-10-10", "event": "英语单元测试不及格58分"},
+        {"date": "2024-11-02", "event": "因连续迟到被家长约谈"},
+        {"date": "2024-11-22", "event": "英语补习后有小幅进步"},
+        {"date": "2024-12-08", "event": "组织班级篮球友谊赛"}
+      ],
+      "parentFeedback": "孩子就喜欢打球，对学习没兴趣，很头疼"
+    },
+    {
+      "id": "2024012",
+      "name": "林诗涵",
+      "gender": "女",
+      "birthDate": "2013-10-08",
+      "role": "学习委员",
+      "interests": ["阅读", "写日记", "古筝"],
+      "awards": ["年级作文比赛一等奖", "优秀学习委员"],
+      "attendance": {
+        "totalDays": 100,
+        "absences": 1,
+        "lateArrivals": 0,
+        "sickLeaves": 1,
+        "personalLeaves": 0
+      },
+      "homework": {
+        "totalAssignments": 120,
+        "submitted": 120,
+        "excellentCount": 98,
+        "goodCount": 20,
+        "passCount": 2,
+        "missedCount": 0
+      },
+      "examScores": {
+        "lastSemesterFinal": { "chinese": 94, "math": 90, "english": 92, "science": 88, "pe": 84, "art": 90 },
+        "thisSemesterMidterm": { "chinese": 95, "math": 91, "english": 93, "science": 89, "pe": 85, "art": 91 },
+        "thisSemesterFinal": { "chinese": 96, "math": 92, "english": 94, "science": 90, "pe": 86, "art": 92 },
+        "unitTests": {
+          "chinese": [94, 95, 96, 97],
+          "math": [89, 91, 92, 92],
+          "english": [91, 92, 93, 94]
+        }
+      },
+      "classroomBehavior": {
+        "voluntaryAnswers": 25,
+        "calledAnswers": 15,
+        "correctRate": 0.95,
+        "focusLevel": "高",
+        "noteQuality": "优秀",
+        "groupParticipation": "一般"
+      },
+      "teacherObservations": [
+        "学习成绩优异，稳居班级前三",
+        "语文阅读理解能力强，作文文笔优美",
+        "担任学习委员工作认真负责",
+        "性格较为内敛，不善于主动表达",
+        "小组活动时倾向于独立完成任务",
+        "与好朋友交流较多，但不太和其他同学互动",
+        "课间常独自看书或写日记"
+      ],
+      "specialEvents": [
+        {"date": "2024-09-05", "event": "当选学习委员"},
+        {"date": "2024-10-25", "event": "作文《秋叶》获年级一等奖"},
+        {"date": "2024-11-15", "event": "帮助整理班级学习资料"},
+        {"date": "2024-12-10", "event": "在小组活动中未能很好地分工合作"}
+      ],
+      "parentFeedback": "孩子学习很好，但朋友不多，希望能多参与集体活动"
+    }
+  ]
+}

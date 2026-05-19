@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>学生综合素质评价报告</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+    background: #f5f3ff;
+    color: #1e1b4b;
+    min-height: 100vh;
+  }
+
+  /* Header */
+  .header {
+    background: linear-gradient(135deg, #7c3aed 0%, #a78bfa 50%, #c4b5fd 100%);
+    padding: 32px 24px 28px;
+    text-align: center;
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255,255,255,0.08) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .header .school-icon {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .header .school-icon svg {
+    width: 24px;
+    height: 24px;
+    fill: #fff;
+  }
+  .header .semester {
+    font-size: 13px;
+    opacity: 0.85;
+    margin-bottom: 4px;
+  }
+  .header .teacher {
+    font-size: 13px;
+    opacity: 0.75;
+  }
+
+  /* Stats Cards */
+  .stats-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    padding: 0 16px;
+    margin-top: -20px;
+    position: relative;
+    z-index: 2;
+  }
+  .stat-card {
+    background: #fff;
+    border-radius: 14px;
+    padding: 16px 12px;
+    text-align: center;
+    box-shadow: 0 2px 12px rgba(124,58,237,0.1);
+    transition: transform 0.2s;
+  }
+  .stat-card:hover { transform: translateY(-2px); }
+  .stat-card .stat-value {
+    font-size: 26px;
+    font-weight: 800;
+    color: #7c3aed;
+    line-height: 1.2;
+  }
+  .stat-card .stat-value .unit {
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .stat-card .stat-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 8px;
+    font-size: 16px;
+  }
+  .stat-card .stat-label {
+    font-size: 12px;
+    color: #6b7280;
+    margin-top: 4px;
+  }
+  .icon-students { background: #ede9fe; color: #7c3aed; }
+  .icon-attendance { background: #d1fae5; color: #059669; }
+  .icon-homework { background: #dbeafe; color: #2563eb; }
+  .icon-excellent { background: #fef3c7; color: #d97706; }
+
+  /* Main Content */
+  .main-content {
+    padding: 20px 16px;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  /* Search */
+  .search-box {
+    position: relative;
+    margin-bottom: 16px;
+  }
+  .search-box input {
+    width: 100%;
+    padding: 12px 16px 12px 42px;
+    border: 2px solid #e5e7eb;
+    border-radius: 12px;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s;
+    background: #fff;
+  }
+  .search-box input:focus { border-color: #7c3aed; }
+  .search-box input::placeholder { color: #9ca3af; }
+  .search-box .search-icon {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #9ca3af;
+    font-size: 16px;
+  }
+
+  /* Student List */
+  .student-list { display: flex; flex-direction: column; gap: 10px; }
+  .student-card {
+    background: #fff;
+    border-radius: 14px;
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    box-shadow: 0 1px 6px rgba(0,0,0,0.05);
+    transition: all 0.2s;
+    border: 2px solid transparent;
+  }
+  .student-card:hover {
+    border-color: #c4b5fd;
+    box-shadow: 0 4px 16px rgba(124,58,237,0.12);
+  }
+  .student-card .avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+  .avatar-male { background: #ede9fe; }
+  .avatar-female { background: #fce7f3; }
+  .student-card .info { flex: 1; min-width: 0; }
+  .student-card .info .name {
+    font-size: 15px;
+    font-weight: 600;
+    color: #1e1b4b;
+  }
+  .student-card .info .meta {
+    font-size: 12px;
+    color: #6b7280;
+    margin-top: 2px;
+  }
+  .student-card .avg-score {
+    font-size: 20px;
+    font-weight: 700;
+    color: #7c3aed;
+  }
+  .student-card .arrow {
+    color: #c4b5fd;
+    font-size: 18px;
+  }
+
+  /* Detail View */
+  .detail-view { display: none; }
+  .detail-view.active { display: block; }
+  .list-view.hidden { display: none; }
+
+  .back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 16px;
+    border: none;
+    background: #ede9fe;
+    color: #7c3aed;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-bottom: 16px;
+    transition: background 0.2s;
+  }
+  .back-btn:hover { background: #ddd6fe; }
+
+  /* Student Detail Header */
+  .detail-header {
+    background: #fff;
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 16px;
+    box-shadow: 0 1px 6px rgba(0,0,0,0.05);
+  }
+  .detail-header .top-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 16px;
+  }
+  .detail-header .detail-avatar {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+  }
+  .detail-header .detail-name {
+    font-size: 20px;
+    font-weight: 700;
+    color: #1e1b4b;
+  }
+  .detail-header .detail-meta {
+    font-size: 13px;
+    color: #6b7280;
+    margin-top: 2px;
+  }
+  .detail-header .detail-meta span {
+    margin-right: 12px;
+  }
+  .detail-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .detail-stat-item {
+    background: #f5f3ff;
+    border-radius: 10px;
+    padding: 12px;
+    text-align: center;
+  }
+  .detail-stat-item .label {
+    font-size: 12px;
+    color: #6b7280;
+  }
+  .detail-stat-item .value {
+    font-size: 22px;
+    font-weight: 700;
+    color: #7c3aed;
+  }
+
+  /* Section Card */
+  .section-card {
+    background: #fff;
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 16px;
+    box-shadow: 0 1px 6px rgba(0,0,0,0.05);
+  }
+  .section-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: #1e1b4b;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .section-title .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #7c3aed;
+  }
+
+  /* Scores Table */
+  .scores-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+  }
+  .scores-table th {
+    background: #f5f3ff;
+    padding: 10px 8px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #6b7280;
+    text-align: center;
+  }
+  .scores-table th:first-child { border-radius: 8px 0 0 8px; text-align: left; padding-left: 12px; }
+  .scores-table th:last-child { border-radius: 0 8px 8px 0; }
+  .scores-table td {
+    padding: 12px 8px;
+    font-size: 14px;
+    text-align: center;
+    border-bottom: 1px solid #f3f4f6;
+  }
+  .scores-table td:first-child { text-align: left; padding-left: 12px; font-weight: 600; }
+  .scores-table tr:last-child td { border-bottom: none; }
+  .score-high { color: #059669; font-weight: 700; }
+  .score-mid { color: #d97706; font-weight: 600; }
+  .score-low { color: #dc2626; font-weight: 600; }
+
+  /* Radar Chart */
+  .radar-container {
+    display: flex;
+    justify-content: center;
+    padding: 10px 0;
+  }
+  .radar-canvas {
+    max-width: 320px;
+    max-height: 320px;
+  }
+
+  /* Evaluation Tags */
+  .eval-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .eval-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 500;
+  }
+  .tag-purple { background: #ede9fe; color: #6d28d9; }
+  .tag-green { background: #d1fae5; color: #047857; }
+  .tag-blue { background: #dbeafe; color: #1d4ed8; }
+  .tag-yellow { background: #fef3c7; color: #b45309; }
+  .tag-pink { background: #fce7f3; color: #be185d; }
+
+  /* Comment Block */
+  .comment-block {
+    background: #faf5ff;
+    border-left: 4px solid #7c3aed;
+    border-radius: 0 12px 12px 0;
+    padding: 16px 18px;
+    font-size: 14px;
+    line-height: 1.8;
+    color: #374151;
+  }
+
+  /* Suggestion List */
+  .suggestion-list {
+    list-style: none;
+    padding: 0;
+  }
+  .suggestion-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 12px 0;
+    border-bottom: 1px solid #f3f4f6;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #374151;
+  }
+  .suggestion-list li:last-child { border-bottom: none; }
+  .suggestion-list .sug-icon {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #ede9fe;
+    color: #7c3aed;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  /* Footer */
+  .footer {
+    text-align: center;
+    padding: 24px 16px 32px;
+    font-size: 12px;
+    color: #9ca3af;
+    border-top: 1px solid #e5e7eb;
+    margin-top: 8px;
+  }
+
+  /* No results */
+  .no-results {
+    text-align: center;
+    padding: 40px 20px;
+    color: #9ca3af;
+    font-size: 14px;
+  }
+
+  /* Responsive */
+  @media (max-width: 480px) {
+    .stats-container { grid-template-columns: repeat(2, 1fr); }
+    .stat-card .stat-value { font-size: 22px; }
+    .detail-stats { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<div class="header">
+  <div class="school-icon">
+    <svg viewBox="0 0 24 24"><path d="M12 3L1 9l4 2.18v6L12 21l7-3.82v-6l2-1.09V17h2V9L12 3zm6.82 6L12 12.72 5.18 9 12 5.28 18.82 9zM17 15.99l-5 2.73-5-2.73v-3.72L12 15l5-2.73v3.72z"/></svg>
+    <span id="schoolName"></span>
+  </div>
+  <div class="semester" id="semesterText"></div>
+  <div class="teacher" id="teacherText"></div>
+</div>
+
+<!-- Stats -->
+<div class="stats-container">
+  <div class="stat-card">
+    <div class="stat-icon icon-students">&#128101;</div>
+    <div class="stat-value" id="statStudents">0</div>
+    <div class="stat-label">学生人数</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-icon icon-attendance">&#9989;</div>
+    <div class="stat-value" id="statAttendance">0<span class="unit">%</span></div>
+    <div class="stat-label">平均出勤率</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-icon icon-homework">&#128203;</div>
+    <div class="stat-value" id="statHomework">0<span class="unit">%</span></div>
+    <div class="stat-label">作业完成率</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-icon icon-excellent">&#11088;</div>
+    <div class="stat-value" id="statExcellent">0</div>
+    <div class="stat-label">优秀学生数</div>
+  </div>
+</div>
+
+<!-- Main Content -->
+<div class="main-content">
+
+  <!-- List View -->
+  <div class="list-view" id="listView">
+    <div class="search-box">
+      <span class="search-icon">&#128269;</span>
+      <input type="text" id="searchInput" placeholder="搜索学生姓名 / 学号">
+    </div>
+    <div class="student-list" id="studentList"></div>
+    <div class="no-results" id="noResults" style="display:none;">未找到匹配的学生</div>
+  </div>
+
+  <!-- Detail View -->
+  <div class="detail-view" id="detailView">
+    <button class="back-btn" id="backBtn">&#8592; 返回列表</button>
+    <div id="detailContent"></div>
+  </div>
+
+</div>
+
+<!-- Footer -->
+<div class="footer" id="footerText"></div>
+
+<script>
+(function() {
+  // Data will be injected via widget_data or use embedded fallback
+  let DATA = null;
+
+  function init(data) {
+    DATA = data;
+    renderHeader();
+    renderStats();
+    renderStudentList(DATA.students);
+    bindEvents();
+  }
+
+  function renderHeader() {
+    document.getElementById('schoolName').textContent = DATA.classInfo.school + ' ' + DATA.classInfo.className;
+    document.getElementById('semesterText').textContent = DATA.classInfo.semester + ' 学生综合素质评价报告';
+    document.getElementById('teacherText').textContent = '班主任：' + DATA.classInfo.teacher;
+    document.getElementById('footerText').innerHTML = DATA.classInfo.school + ' &middot; ' + DATA.classInfo.className + ' &middot; ' + DATA.classInfo.semester;
+  }
+
+  function renderStats() {
+    const students = DATA.students;
+    const total = students.length;
+
+    // Average attendance
+    let totalAttendance = 0;
+    students.forEach(function(s) {
+      const rate = ((s.attendance.totalDays - s.attendance.absences) / s.attendance.totalDays) * 100;
+      totalAttendance += rate;
+    });
+    const avgAttendance = Math.round(totalAttendance / total);
+
+    // Average homework completion
+    let totalHW = 0;
+    students.forEach(function(s) {
+      const rate = (s.homework.submitted / s.homework.totalAssignments) * 100;
+      totalHW += rate;
+    });
+    const avgHomework = Math.round(totalHW / total);
+
+    // Excellent students (avg >= 90)
+    let excellentCount = 0;
+    students.forEach(function(s) {
+      const scores = s.examScores.thisSemesterFinal;
+      const avg = (scores.chinese + scores.math + scores.english + scores.science + scores.pe + scores.art) / 6;
+      if (avg >= 89) excellentCount++;
+    });
+
+    document.getElementById('statStudents').textContent = total;
+    document.getElementById('statAttendance').innerHTML = avgAttendance + '<span class="unit">%</span>';
+    document.getElementById('statHomework').innerHTML = avgHomework + '<span class="unit">%</span>';
+    document.getElementById('statExcellent').textContent = excellentCount;
+  }
+
+  function renderStudentList(students) {
+    var html = '';
+    students.forEach(function(s) {
+      var scores = s.examScores.thisSemesterFinal;
+      var avg = ((scores.chinese + scores.math + scores.english + scores.science + scores.pe + scores.art) / 6).toFixed(1);
+      var emoji = s.gender === '男' ? '&#128102;' : '&#128103;';
+      var avatarClass = s.gender === '男' ? 'avatar-male' : 'avatar-female';
+      var role = s.role ? ' | ' + s.role : '';
+      html += '<div class="student-card" data-id="' + s.id + '">' +
+        '<div class="avatar ' + avatarClass + '">' + emoji + '</div>' +
+        '<div class="info">' +
+        '<div class="name">' + s.name + '</div>' +
+        '<div class="meta">学号 ' + s.id + ' | ' + s.gender + role + '</div>' +
+        '</div>' +
+        '<div class="avg-score">' + avg + '</div>' +
+        '<div class="arrow">&#10095;</div>' +
+        '</div>';
+    });
+    document.getElementById('studentList').innerHTML = html;
+    document.getElementById('noResults').style.display = students.length === 0 ? 'block' : 'none';
+  }
+
+  function getScoreClass(score) {
+    if (score >= 90) return 'score-high';
+    if (score >= 75) return 'score-mid';
+    return 'score-low';
+  }
+
+  function getAttendanceRate(s) {
+    return Math.round(((s.attendance.totalDays - s.attendance.absences) / s.attendance.totalDays) * 100);
+  }
+
+  function getHomeworkRate(s) {
+    return Math.round((s.homework.submitted / s.homework.totalAssignments) * 100);
+  }
+
+  function computeCoreCompetency(s) {
+    var scores = s.examScores.thisSemesterFinal;
+    var behavior = s.classroomBehavior;
+
+    // Knowledge mastery: weighted average of all subjects
+    var knowledge = Math.round((scores.chinese + scores.math + scores.english + scores.science) / 4 * 0.8 + (behavior.correctRate * 100) * 0.2);
+
+    // Computational thinking: math + science weighted
+    var computationalThinking = Math.round(scores.math * 0.5 + scores.science * 0.3 + (behavior.correctRate * 100) * 0.2);
+
+    // Reading comprehension: chinese weighted
+    var readingComprehension = Math.round(scores.chinese * 0.6 + scores.english * 0.3 + (behavior.focusLevel === '高' ? 90 : behavior.focusLevel === '中' ? 70 : 50) * 0.1);
+
+    // Writing expression: chinese + english
+    var writingExpression = Math.round(scores.chinese * 0.5 + scores.english * 0.3 + (s.homework.excellentCount / s.homework.totalAssignments * 100) * 0.2);
+
+    // Communication: group participation + voluntary answers
+    var commScore = behavior.groupParticipation === '积极' ? 90 : behavior.groupParticipation === '一般' ? 65 : 45;
+    var voluntaryRate = Math.min(100, behavior.voluntaryAnswers * 1.5);
+    var communication = Math.round(commScore * 0.5 + voluntaryRate * 0.3 + (behavior.correctRate * 100) * 0.2);
+
+    // Innovation: art + science + interests diversity
+    var innovation = Math.round(scores.art * 0.4 + scores.science * 0.3 + (s.awards && s.awards.length > 0 ? 85 : 60) * 0.3);
+
+    // Practice: pe + science + homework submission
+    var practice = Math.round(scores.pe * 0.4 + scores.science * 0.3 + (s.homework.submitted / s.homework.totalAssignments * 100) * 0.3);
+
+    return {
+      knowledge: Math.min(100, knowledge),
+      computationalThinking: Math.min(100, computationalThinking),
+      readingComprehension: Math.min(100, readingComprehension),
+      writingExpression: Math.min(100, writingExpression),
+      communication: Math.min(100, communication),
+      innovation: Math.min(100, innovation),
+      practice: Math.min(100, practice)
+    };
+  }
+
+  function generateComment(s) {
+    var scores = s.examScores.thisSemesterFinal;
+    var avg = (scores.chinese + scores.math + scores.english + scores.science + scores.pe + scores.art) / 6;
+    var observations = s.teacherObservations || [];
+    var strengths = [];
+    var weaknesses = [];
+
+    // Find best and worst subjects
+    var subjectNames = {chinese: '语文', math: '数学', english: '英语', science: '科学', pe: '体育', art: '美术'};
+    var sortedSubjects = Object.keys(scores).sort(function(a, b) { return scores[b] - scores[a]; });
+    var best = sortedSubjects.slice(0, 2);
+    var worst = sortedSubjects.slice(-2);
+
+    var comment = s.name + '同学本学期';
+
+    if (avg >= 90) {
+      comment += '表现优异，成绩稳定在班级前列。';
+    } else if (avg >= 85) {
+      comment += '表现良好，学习态度端正，成绩稳步提升。';
+    } else if (avg >= 80) {
+      comment += '表现尚可，各方面均有进步空间。';
+    } else {
+      comment += '在学习上仍需努力，但也展现了自身独特的优势。';
+    }
+
+    comment += best.map(function(sub) { return subjectNames[sub]; }).join('、') + '成绩突出';
+    if (scores[best[0]] >= 95) {
+      comment += '，尤其是' + subjectNames[best[0]] + '表现出色';
+    }
+    comment += '。';
+
+    // Add observations
+    if (observations.length > 0) {
+      var positiveObs = observations.filter(function(o) {
+        return o.indexOf('强') > -1 || o.indexOf('好') > -1 || o.indexOf('优') > -1 || o.indexOf('积极') > -1 || o.indexOf('认真') > -1 || o.indexOf('出色') > -1 || o.indexOf('活跃') > -1;
+      });
+      if (positiveObs.length > 0) {
+        comment += positiveObs[0] + '。';
+      }
+    }
+
+    // Homework
+    var hwRate = s.homework.submitted / s.homework.totalAssignments * 100;
+    if (hwRate >= 98) {
+      comment += '作业完成情况优秀，学习自觉性强。';
+    } else if (hwRate >= 90) {
+      comment += '作业完成情况良好。';
+    } else {
+      comment += '希望在作业提交方面能更加及时和认真。';
+    }
+
+    // Attendance
+    var attRate = (s.attendance.totalDays - s.attendance.absences) / s.attendance.totalDays * 100;
+    if (attRate < 95) {
+      comment += '出勤方面需要加强，请注意保持良好的到校习惯。';
+    }
+
+    // Social
+    if (s.classroomBehavior.groupParticipation === '被动' || s.classroomBehavior.groupParticipation === '一般') {
+      comment += '建议在课堂讨论中更加积极主动地参与互动。';
+    }
+
+    return comment;
+  }
+
+  function generateSuggestions(s) {
+    var scores = s.examScores.thisSemesterFinal;
+    var suggestions = [];
+    var subjectNames = {chinese: '语文', math: '数学', english: '英语', science: '科学', pe: '体育', art: '美术'};
+
+    // Find weak subjects
+    var sorted = Object.keys(scores).sort(function(a, b) { return scores[a] - scores[b]; });
+    var weakest = sorted[0];
+    var secondWeakest = sorted[1];
+
+    if (scores[weakest] < 85) {
+      suggestions.push('加强' + subjectNames[weakest] + '学科学习，制定每日练习计划，逐步提升成绩。');
+    }
+    if (scores[secondWeakest] < 85) {
+      suggestions.push('关注' + subjectNames[secondWeakest] + '学科的薄弱环节，可以通过课后辅导和专项训练来提高。');
+    }
+
+    // Homework
+    var hwRate = s.homework.submitted / s.homework.totalAssignments * 100;
+    if (hwRate < 95) {
+      suggestions.push('养成良好的作业习惯，确保每日按时完成并提交作业。');
+    }
+
+    // Attendance
+    if (s.attendance.lateArrivals > 3) {
+      suggestions.push('改善时间管理，减少迟到次数，培养守时的好习惯。');
+    }
+
+    // Social skills
+    if (s.classroomBehavior.groupParticipation === '被动' || s.classroomBehavior.groupParticipation === '一般') {
+      suggestions.push('多参与小组讨论和班级活动，提升沟通协作能力。');
+    }
+
+    // Focus
+    if (s.classroomBehavior.focusLevel === '低') {
+      suggestions.push('提高课堂专注力，积极做笔记，跟上老师的教学节奏。');
+    }
+
+    // Excellence
+    if (s.homework.excellentCount / s.homework.totalAssignments < 0.5) {
+      suggestions.push('提高作业质量，追求优秀而非仅仅完成，在每次作业中精益求精。');
+    }
+
+    // Best subject encouragement
+    var best = sorted[sorted.length - 1];
+    if (scores[best] >= 90) {
+      suggestions.push('继续保持' + subjectNames[best] + '的优势，可以尝试参加相关竞赛或兴趣活动，进一步拓展能力。');
+    }
+
+    return suggestions.slice(0, 5);
+  }
+
+  function drawRadarChart(canvas, competency) {
+    var ctx = canvas.getContext('2d');
+    var dpr = window.devicePixelRatio || 1;
+    var size = 300;
+    canvas.width = size * dpr;
+    canvas.height = size * dpr;
+    canvas.style.width = size + 'px';
+    canvas.style.height = size + 'px';
+    ctx.scale(dpr, dpr);
+
+    var cx = size / 2;
+    var cy = size / 2;
+    var maxR = 110;
+    var labels = ['知识掌握', '计算思维', '阅读理解', '写作表达', '沟通协作', '创新思维', '动手实践'];
+    var values = [
+      competency.knowledge,
+      competency.computationalThinking,
+      competency.readingComprehension,
+      competency.writingExpression,
+      competency.communication,
+      competency.innovation,
+      competency.practice
+    ];
+    var n = labels.length;
+    var angleStep = (Math.PI * 2) / n;
+    var startAngle = -Math.PI / 2;
+
+    // Draw grid rings
+    ctx.strokeStyle = '#e5e7eb';
+    ctx.lineWidth = 1;
+    for (var ring = 1; ring <= 5; ring++) {
+      var r = (maxR / 5) * ring;
+      ctx.beginPath();
+      for (var i = 0; i <= n; i++) {
+        var angle = startAngle + angleStep * (i % n);
+        var x = cx + r * Math.cos(angle);
+        var y = cy + r * Math.sin(angle);
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.closePath();
+      ctx.stroke();
+    }
+
+    // Draw axes
+    ctx.strokeStyle = '#d1d5db';
+    for (var i = 0; i < n; i++) {
+      var angle = startAngle + angleStep * i;
+      ctx.beginPath();
+      ctx.moveTo(cx, cy);
+      ctx.lineTo(cx + maxR * Math.cos(angle), cy + maxR * Math.sin(angle));
+      ctx.stroke();
+    }
+
+    // Draw data polygon
+    ctx.beginPath();
+    for (var i = 0; i < n; i++) {
+      var angle = startAngle + angleStep * i;
+      var r = (values[i] / 100) * maxR;
+      var x = cx + r * Math.cos(angle);
+      var y = cy + r * Math.sin(angle);
+      if (i === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    }
+    ctx.closePath();
+    ctx.fillStyle = 'rgba(124, 58, 237, 0.15)';
+    ctx.fill();
+    ctx.strokeStyle = '#7c3aed';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    // Draw data points
+    for (var i = 0; i < n; i++) {
+      var angle = startAngle + angleStep * i;
+      var r = (values[i] / 100) * maxR;
+      var x = cx + r * Math.cos(angle);
+      var y = cy + r * Math.sin(angle);
+      ctx.beginPath();
+      ctx.arc(x, y, 4, 0, Math.PI * 2);
+      ctx.fillStyle = '#7c3aed';
+      ctx.fill();
+      ctx.strokeStyle = '#fff';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+    }
+
+    // Draw labels and scores
+    ctx.fillStyle = '#374151';
+    ctx.font = '12px -apple-system, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    for (var i = 0; i < n; i++) {
+      var angle = startAngle + angleStep * i;
+      var labelR = maxR + 28;
+      var lx = cx + labelR * Math.cos(angle);
+      var ly = cy + labelR * Math.sin(angle);
+
+      ctx.fillStyle = '#374151';
+      ctx.font = 'bold 11px -apple-system, sans-serif';
+      ctx.fillText(labels[i], lx, ly - 7);
+
+      ctx.fillStyle = '#7c3aed';
+      ctx.font = 'bold 12px -apple-system, sans-serif';
+      ctx.fillText(values[i], lx, ly + 8);
+    }
+  }
+
+  function showDetail(studentId) {
+    var student = DATA.students.find(function(s) { return s.id === studentId; });
+    if (!student) return;
+
+    var scores = student.examScores.thisSemesterFinal;
+    var avg = ((scores.chinese + scores.math + scores.english + scores.science + scores.pe + scores.art) / 6).toFixed(1);
+    var attRate = getAttendanceRate(student);
+    var hwRate = getHomeworkRate(student);
+    var competency = student.coreCompetency || computeCoreCompetency(student);
+    var comment = student.finalComment || generateComment(student);
+    var suggestions = student.nextSemesterSuggestions || generateSuggestions(student);
+
+    var emoji = student.gender === '男' ? '&#128102;' : '&#128103;';
+    var avatarClass = student.gender === '男' ? 'avatar-male' : 'avatar-female';
+    var role = student.role ? ' | ' + student.role : '';
+
+    var subjectData = [
+      { name: '语文', icon: '&#128214;', score: scores.chinese },
+      { name: '数学', icon: '&#128290;', score: scores.math },
+      { name: '英语', icon: '&#127468;&#127463;', score: scores.english },
+      { name: '科学', icon: '&#128300;', score: scores.science },
+      { name: '体育', icon: '&#9917;', score: scores.pe },
+      { name: '美术', icon: '&#127912;', score: scores.art }
+    ];
+
+    // Competency tags
+    var compLabels = [
+      { key: 'knowledge', name: '知识掌握', cls: 'tag-purple' },
+      { key: 'computationalThinking', name: '计算思维', cls: 'tag-blue' },
+      { key: 'readingComprehension', name: '阅读理解', cls: 'tag-green' },
+      { key: 'writingExpression', name: '写作表达', cls: 'tag-yellow' },
+      { key: 'communication', name: '沟通协作', cls: 'tag-pink' },
+      { key: 'innovation', name: '创新思维', cls: 'tag-blue' },
+      { key: 'practice', name: '动手实践', cls: 'tag-green' }
+    ];
+
+    var html = '';
+
+    // Detail header
+    html += '<div class="detail-header">';
+    html += '<div class="top-row">';
+    html += '<div class="detail-avatar ' + avatarClass + '">' + emoji + '</div>';
+    html += '<div><div class="detail-name">' + student.name + '</div>';
+    html += '<div class="detail-meta"><span>学号 ' + student.id + '</span><span>' + student.gender + role + '</span></div>';
+    html += '</div></div>';
+    html += '<div class="detail-stats">';
+    html += '<div class="detail-stat-item"><div class="label">出勤率</div><div class="value">' + attRate + '%</div></div>';
+    html += '<div class="detail-stat-item"><div class="label">作业完成率</div><div class="value">' + hwRate + '%</div></div>';
+    html += '</div></div>';
+
+    // Subject scores
+    html += '<div class="section-card">';
+    html += '<div class="section-title"><span class="dot"></span>学科成绩</div>';
+    html += '<table class="scores-table"><thead><tr><th>科目</th><th>成绩</th><th>等级</th></tr></thead><tbody>';
+    subjectData.forEach(function(sub) {
+      var grade = sub.score >= 90 ? 'A' : sub.score >= 80 ? 'B' : sub.score >= 70 ? 'C' : 'D';
+      var cls = getScoreClass(sub.score);
+      html += '<tr><td>' + sub.icon + ' ' + sub.name + '</td>';
+      html += '<td class="' + cls + '">' + sub.score + '</td>';
+      html += '<td class="' + cls + '">' + grade + '</td></tr>';
+    });
+    html += '</tbody></table></div>';
+
+    // Core competency radar
+    html += '<div class="section-card">';
+    html += '<div class="section-title"><span class="dot"></span>核心素养评估</div>';
+    html += '<div class="eval-tags">';
+    compLabels.forEach(function(c) {
+      html += '<span class="eval-tag ' + c.cls + '">' + c.name + ' ' + competency[c.key] + '</span>';
+    });
+    html += '</div>';
+    html += '<div class="radar-container"><canvas class="radar-canvas" id="radarCanvas"></canvas></div>';
+    html += '</div>';
+
+    // Evaluation
+    html += '<div class="section-card">';
+    html += '<div class="section-title"><span class="dot"></span>期末综合评语</div>';
+    html += '<div class="comment-block">' + comment + '</div>';
+    html += '</div>';
+
+    // Suggestions
+    html += '<div class="section-card">';
+    html += '<div class="section-title"><span class="dot"></span>下学期建议</div>';
+    html += '<ul class="suggestion-list">';
+    suggestions.forEach(function(sug, idx) {
+      html += '<li><span class="sug-icon">' + (idx + 1) + '</span><span>' + sug + '</span></li>';
+    });
+    html += '</ul></div>';
+
+    document.getElementById('detailContent').innerHTML = html;
+    document.getElementById('listView').classList.add('hidden');
+    document.getElementById('detailView').classList.add('active');
+
+    // Draw radar after DOM update
+    setTimeout(function() {
+      var canvas = document.getElementById('radarCanvas');
+      if (canvas) drawRadarChart(canvas, competency);
+    }, 50);
+
+    // Scroll to top
+    window.scrollTo(0, 0);
+  }
+
+  function showList() {
+    document.getElementById('listView').classList.remove('hidden');
+    document.getElementById('detailView').classList.remove('active');
+    window.scrollTo(0, 0);
+  }
+
+  function bindEvents() {
+    // Search
+    document.getElementById('searchInput').addEventListener('input', function() {
+      var query = this.value.trim().toLowerCase();
+      if (!query) {
+        renderStudentList(DATA.students);
+        return;
+      }
+      var filtered = DATA.students.filter(function(s) {
+        return s.name.toLowerCase().indexOf(query) > -1 || s.id.indexOf(query) > -1;
+      });
+      renderStudentList(filtered);
+    });
+
+    // Student card click (event delegation)
+    document.getElementById('studentList').addEventListener('click', function(e) {
+      var card = e.target.closest('.student-card');
+      if (card) {
+        showDetail(card.getAttribute('data-id'));
+      }
+    });
+
+    // Back button
+    document.getElementById('backBtn').addEventListener('click', showList);
+  }
+
+  // Embedded evaluated data for standalone local browser access
+  var EMBEDDED_DATA = {"classInfo":{"school":"希望小学","className":"五年级（2）班","semester":"2024-2025学年第一学期","teacher":"李老师","totalStudents":12},"students":[{"id":"2024001","name":"张小明","gender":"男","role":null,"attendance":{"totalDays":100,"absences":2,"lateArrivals":0,"sickLeaves":2,"personalLeaves":0},"homework":{"totalAssignments":120,"submitted":118,"excellentCount":85,"goodCount":28,"passCount":5,"missedCount":2},"examScores":{"thisSemesterFinal":{"chinese":92,"math":95,"english":88,"science":90,"pe":85,"art":88}},"classroomBehavior":{"voluntaryAnswers":45,"calledAnswers":12,"correctRate":0.88,"focusLevel":"高","noteQuality":"优秀","groupParticipation":"一般"},"teacherObservations":["数学课上思维活跃，解题思路清晰，经常能想到多种解法","语文课朗读流利但缺乏感情，作文结构完整但文采一般","英语听力较好，但口语表达略显紧张","科学实验动手能力强，观察记录详细","课间喜欢独自看书或玩魔方，较少参与集体游戏","与同桌配合默契，但小组讨论时发言较少"],"coreCompetency":{"knowledge":88,"computationalThinking":93,"readingComprehension":82,"writingExpression":78,"communication":62,"innovation":85,"practice":87},"finalComment":"张小明同学本学期表现优异，数学和科学成绩突出，尤其是数学课上思维活跃，解题思路清晰，经常能想到多种解法，获得校数学竞赛二等奖。科学实验动手能力强，观察记录详细，展现出优秀的逻辑分析能力。语文成绩稳步提升至92分，作文结构完整但文采有待加强；英语听力较好，口语表达还需更加自信。作业完成情况良好，优秀率超过70%，学习自觉性强。课间喜欢独自看书或研究魔方，主动帮助王大力同学补习数学，展现了善良热心的一面。建议在课堂讨论中更加积极主动地表达观点，多参与集体活动，提升沟通协作能力。","nextSemesterSuggestions":["加强语文阅读积累与写作训练，尝试在文章中融入更多情感表达和细节描写，提升文采。","多参与英语口语练习，可以尝试课堂朗读和小组英语对话，克服紧张情绪。","积极参与小组讨论和班级集体活动，主动与更多同学交流，培养沟通协作能力。","继续保持数学优势，可以尝试参加区级数学竞赛，进一步拓展数学思维。"]},{"id":"2024002","name":"李小红","gender":"女","role":"语文课代表","attendance":{"totalDays":100,"absences":0,"lateArrivals":0,"sickLeaves":0,"personalLeaves":0},"homework":{"totalAssignments":120,"submitted":120,"excellentCount":102,"goodCount":16,"passCount":2,"missedCount":0},"examScores":{"thisSemesterFinal":{"chinese":95,"math":88,"english":96,"science":85,"pe":90,"art":95}},"classroomBehavior":{"voluntaryAnswers":62,"calledAnswers":8,"correctRate":0.92,"focusLevel":"高","noteQuality":"优秀","groupParticipation":"积极"},"teacherObservations":["语文理解能力强，作文文笔优美，经常被当作范文朗读","英语发音标准，口语流利，主动与外教交流","数学计算准确但应用题分析有时不够深入","美术课有创意，色彩搭配协调，作品多次展出","性格开朗，乐于帮助同学，班级活动积极参与","担任课代表工作认真负责，及时收发作业"],"coreCompetency":{"knowledge":90,"computationalThinking":82,"readingComprehension":94,"writingExpression":95,"communication":93,"innovation":90,"practice":88},"finalComment":"李小红同学本学期表现全面优秀，是班级的学习标杆之一。语文理解能力强，作文文笔优美，多次被当作范文朗读，荣获校作文比赛一等奖。英语发音标准、口语流利，能主动与外教交流，展现了出色的语言天赋。美术课创意十足，色彩搭配协调，绘画展获优秀奖。本学期全勤出席，作业全部按时提交且优秀率高达85%，学习自觉性极强。担任语文课代表工作认真负责，性格开朗热情，积极帮助杨浩然辅导语文，组织班级读书分享会，深受同学喜爱。数学应用题分析能力有一定提升空间，建议加强逻辑推理训练。","nextSemesterSuggestions":["加强数学应用题的深度分析训练，多做逻辑推理类题目，提升数学思维的严密性。","关注科学学科的薄弱环节，通过实验实践加深理解，争取科学成绩突破90分。","继续发挥语言和艺术方面的特长，可尝试参加市级作文比赛或英语演讲比赛。","保持助人为乐的品质，继续发挥课代表的带头作用，带动更多同学爱上阅读。"]},{"id":"2024003","name":"王大力","gender":"男","role":"体育委员","attendance":{"totalDays":100,"absences":3,"lateArrivals":5,"sickLeaves":2,"personalLeaves":1},"homework":{"totalAssignments":120,"submitted":108,"excellentCount":35,"goodCount":45,"passCount":20,"missedCount":12},"examScores":{"thisSemesterFinal":{"chinese":78,"math":92,"english":75,"science":95,"pe":98,"art":72}},"classroomBehavior":{"voluntaryAnswers":25,"calledAnswers":30,"correctRate":0.65,"focusLevel":"中","noteQuality":"一般","groupParticipation":"积极"},"teacherObservations":["体育课表现突出，是班级运动主力","科学课动手能力强，对实验充满热情","数学理解力不错，但计算时容易粗心","语文阅读速度慢，作文字数常常不够","英语单词记忆困难，听力和口语较弱","性格直爽，有正义感，但上课有时会讲话","担任体育委员，组织能力强"],"coreCompetency":{"knowledge":72,"computationalThinking":80,"readingComprehension":65,"writingExpression":62,"communication":78,"innovation":82,"practice":92},"finalComment":"王大力同学是班级体育健将和科学实验能手。体育成绩98分，运动会100米获第一名，担任体育委员组织能力强，是班级运动主力。科学课动手能力突出，小发明「自动浇水器」荣获科技节三等奖，对实验充满热情。数学理解力不错，期末达到92分，但计算时容易粗心。本学期的短板在语文和英语方面：语文阅读速度偏慢，作文字数不达标；英语单词记忆困难，期末曾出现单词测试不及格的情况。作业完成率90%，有12次未交作业需要改进。性格直爽有正义感，但课堂纪律需要加强。总体来看，大力同学具有很强的动手实践能力和运动天赋，下学期需要在文科方面多下功夫。","nextSemesterSuggestions":["制定英语学习计划，每天坚持背诵10个单词，利用听力材料加强英语基础。","增加语文课外阅读量，每天坚持阅读30分钟，积累好词好句，提升作文水平。","养成良好的作业习惯，减少漏交情况，利用课间确认当天作业清单。","改善课堂纪律，减少迟到和上课讲话现象，将运动中的专注力延伸到课堂学习中。","继续保持科学和体育的优势，可以参加更多科技创新活动，拓展实践能力。"]},{"id":"2024004","name":"陈思雨","gender":"女","role":null,"attendance":{"totalDays":100,"absences":1,"lateArrivals":1,"sickLeaves":1,"personalLeaves":0},"homework":{"totalAssignments":120,"submitted":119,"excellentCount":78,"goodCount":35,"passCount":6,"missedCount":1},"examScores":{"thisSemesterFinal":{"chinese":94,"math":91,"english":93,"science":88,"pe":82,"art":90}},"classroomBehavior":{"voluntaryAnswers":15,"calledAnswers":25,"correctRate":0.90,"focusLevel":"高","noteQuality":"优秀","groupParticipation":"被动"},"teacherObservations":["学习认真刻苦，笔记整理得非常工整","各科成绩均衡，没有明显短板","性格内向安静，很少主动发言","点名回答时声音较小，但答案通常正确","课间常常独自看书或练习钢琴谱","小组讨论时倾听多于发言","体育课不太积极，跑步时常落在后面"],"coreCompetency":{"knowledge":90,"computationalThinking":88,"readingComprehension":91,"writingExpression":88,"communication":48,"innovation":84,"practice":82},"finalComment":"陈思雨同学本学期学习认真刻苦，各科成绩均衡优秀，没有明显短板，期末平均分达89.7分。笔记整理得非常工整，是班级学习的典范。语文94分、英语93分，展现了扎实的语言功底；数学91分，理科学习稳扎稳打。拥有钢琴八级证书，在班会上演奏钢琴获得全班掌声，多才多艺。作业完成率99.2%，优秀率65%，学习自觉性很高。但性格较为内向安静，课堂上很少主动发言，小组讨论时倾听多于表达，曾在小组汇报时由其他组员代为发言。体育方面不太积极，跑步时常落在后面。希望思雨同学能够更加自信大胆地表达自己，在集体活动中绽放光彩。","nextSemesterSuggestions":["每周给自己设定一个小目标：至少主动举手回答一次问题，逐步克服课堂发言的紧张感。","积极参与小组讨论和班级活动，尝试在小组中承担汇报角色，锻炼公开表达能力。","加强体育锻炼，每天坚持跑步或跳绳，提升体能和运动兴趣。","发挥钢琴特长，可以参加学校艺术节表演，在舞台上积累自信心。"]},{"id":"2024005","name":"刘子轩","gender":"男","role":null,"attendance":{"totalDays":100,"absences":5,"lateArrivals":8,"sickLeaves":3,"personalLeaves":2},"homework":{"totalAssignments":120,"submitted":105,"excellentCount":55,"goodCount":30,"passCount":15,"missedCount":15},"examScores":{"thisSemesterFinal":{"chinese":82,"math":96,"english":78,"science":94,"pe":88,"art":75}},"classroomBehavior":{"voluntaryAnswers":35,"calledAnswers":15,"correctRate":0.82,"focusLevel":"中","noteQuality":"一般","groupParticipation":"一般"},"teacherObservations":["数学天赋极高，能快速找到最优解法","对数学和编程有强烈兴趣，课间常研究难题","语文作文内容空洞，缺乏细节描写","英语学习态度不够积极，单词常忘记背","时间观念较弱，经常迟到或漏交作业","上课时若对内容不感兴趣会走神","与志同道合的同学交流很多，其他同学较少"],"coreCompetency":{"knowledge":82,"computationalThinking":95,"readingComprehension":72,"writingExpression":68,"communication":65,"innovation":90,"practice":85},"finalComment":"刘子轩同学在数学和逻辑思维方面展现出极高天赋，数学期末96分高居班级第一，荣获区数学竞赛一等奖，课间常主动研究高难度题目，能快速找到最优解法。科学成绩94分，展现出优秀的理科素养。主动帮助老师用编程做成绩统计，体现了出色的计算思维和创新能力。然而，子轩同学在学习习惯方面需要较大改进：本学期迟到8次、缺勤5次，作业漏交15次，曾连续一周未交英语作业。语文作文内容空洞，英语学习态度不够积极。上课时若对内容不感兴趣容易走神，学习主动性与兴趣高度相关。希望子轩同学能认识到全面发展的重要性，将数学上的专注力和钻研精神迁移到其他学科。","nextSemesterSuggestions":["加强英语学科学习，制定每日单词背诵计划，利用编程兴趣开发单词记忆小程序辅助学习。","提升语文写作能力，多阅读优秀范文，学习细节描写技巧，每周完成一篇练笔。","改善时间管理，设定闹钟提醒，每天整理第二天的作业和课程安排，杜绝迟到和漏交作业。","尝试将数学编程能力与其他学科结合，如用编程辅助英语学习、数据分析科学实验结果。","拓宽社交范围，主动与不同类型的同学交流，参与班级集体活动。"]},{"id":"2024006","name":"周雨萱","gender":"女","role":"班长","attendance":{"totalDays":100,"absences":0,"lateArrivals":0,"sickLeaves":0,"personalLeaves":0},"homework":{"totalAssignments":120,"submitted":120,"excellentCount":115,"goodCount":5,"passCount":0,"missedCount":0},"examScores":{"thisSemesterFinal":{"chinese":98,"math":94,"english":97,"science":92,"pe":85,"art":93}},"classroomBehavior":{"voluntaryAnswers":75,"calledAnswers":5,"correctRate":0.96,"focusLevel":"高","noteQuality":"优秀","groupParticipation":"积极"},"teacherObservations":["各科成绩优异，是班级学习的榜样","语文功底扎实，作文经常被评为范文","英语口语流利自然，敢于表达","担任班长工作尽职尽责，同学信服","组织能力强，班级活动安排得井井有条","对自己要求严格，有时对同学也较严厉","体育课不是特别积极，长跑较吃力"],"coreCompetency":{"knowledge":96,"computationalThinking":92,"readingComprehension":97,"writingExpression":96,"communication":95,"innovation":88,"practice":85},"finalComment":"周雨萱同学是本班当之无愧的学习楷模和优秀班干部。本学期期末平均分93.2分，位列全班第一，各科成绩均在85分以上，语文98分、英语97分尤为突出。全勤出席，作业全部提交且优秀率高达95.8%，学习自觉性和自律性极强。担任班长尽职尽责，成功组织了班级义卖活动和多次班级活动，同学信服。英语演讲比赛获第一名，展现了出色的语言表达和舞台表现力。主动发言75次，课堂参与度极高。对自己要求严格是优点，但需注意在管理同学时方式更加柔和，12月因作业检查过严与同学发生小摩擦，提醒雨萱同学在追求卓越的同时也要关注自身心理健康，适当放松。","nextSemesterSuggestions":["适当加强体育锻炼，特别是长跑耐力训练，可以每天跑步15分钟逐步提升。","学习更加柔和的班级管理方式，用鼓励代替严厉，增进同学关系。","注意劳逸结合，合理安排学习与休息时间，避免过度追求完美带来的压力。","继续发挥领导力和语言特长，可以尝试参加市级演讲比赛或组织更大型的学生活动。"]},{"id":"2024007","name":"杨浩然","gender":"男","role":null,"attendance":{"totalDays":100,"absences":4,"lateArrivals":6,"sickLeaves":2,"personalLeaves":2},"homework":{"totalAssignments":120,"submitted":100,"excellentCount":15,"goodCount":35,"passCount":40,"missedCount":20},"examScores":{"thisSemesterFinal":{"chinese":75,"math":80,"english":72,"science":85,"pe":95,"art":88}},"classroomBehavior":{"voluntaryAnswers":18,"calledAnswers":35,"correctRate":0.55,"focusLevel":"低","noteQuality":"较差","groupParticipation":"积极"},"teacherObservations":["性格开朗活泼，人缘很好","上课注意力不集中，经常走神或小动作","作业经常忘记带或忘记做","体育课非常积极，篮球打得好","美术课有创意，漫画画得有模有样","语文英语基础薄弱，阅读理解困难","喜欢说笑活跃气氛，有时影响课堂纪律"],"coreCompetency":{"knowledge":65,"computationalThinking":68,"readingComprehension":60,"writingExpression":58,"communication":80,"innovation":78,"practice":85},"finalComment":"杨浩然同学性格开朗活泼，人缘极好，是班级的开心果。体育成绩优秀（95分），篮球打得好，美术方面也有天赋，漫画作品曾被美术老师公开表扬。科学85分，展现出一定的学习潜力。令人欣慰的是，在李小红同学的帮助下，语文有了明显进步。但本学期在学业方面整体仍需努力：课堂注意力不集中，经常走神或小动作，笔记质量较差；作业完成率仅83.3%，有20次未交且曾连续三天忘带作业；语文英语基础薄弱，阅读理解困难。课堂上喜欢说笑，虽能活跃气氛但有时影响纪律。浩然同学有着不错的创造力和社交能力，如果能将这份热情投入到学业中，进步空间很大。","nextSemesterSuggestions":["提高课堂专注力，可以尝试课前做深呼吸集中注意力，积极做笔记跟上老师节奏。","每天整理当天的作业清单，让家长帮忙检查书包，确保作业按时完成和提交。","加强语文和英语基础训练，每天坚持阅读20分钟，每天背诵5个英语单词。","发挥漫画特长，可以尝试用画漫画的方式记笔记，将兴趣与学习相结合。","继续保持体育和社交方面的优势，在班级活动中承担更多组织工作。"]},{"id":"2024008","name":"吴欣怡","gender":"女","role":"美术课代表","attendance":{"totalDays":100,"absences":2,"lateArrivals":2,"sickLeaves":2,"personalLeaves":0},"homework":{"totalAssignments":120,"submitted":115,"excellentCount":70,"goodCount":35,"passCount":8,"missedCount":5},"examScores":{"thisSemesterFinal":{"chinese":90,"math":86,"english":91,"science":84,"pe":88,"art":96}},"classroomBehavior":{"voluntaryAnswers":28,"calledAnswers":18,"correctRate":0.82,"focusLevel":"中","noteQuality":"良好","groupParticipation":"积极"},"teacherObservations":["美术天赋出众，作品极具创意","性格温和友善，与同学相处融洽","语文英语表达能力不错","数学计算时容易出错，逻辑推理需加强","科学实验操作不够细心","有时会在课本上涂鸦，但不影响学习","担任美术课代表，工作热情"],"coreCompetency":{"knowledge":84,"computationalThinking":78,"readingComprehension":85,"writingExpression":84,"communication":82,"innovation":92,"practice":85},"finalComment":"吴欣怡同学是班级公认的艺术才女，美术天赋出众，作品极具创意。本学期绘画比赛获一等奖、手工作品获最佳创意奖，为班级设计板报，担任美术课代表工作热情。美术96分名列前茅。语文90分、英语91分，语言类学科表达能力不错。性格温和友善，与同学相处融洽，小组活动参与积极。数学86分，计算时容易出错，逻辑推理需加强；科学84分，实验操作不够细心。作业完成率95.8%，整体学习态度良好。课堂专注度为中等，有时会在课本上涂鸦。欣怡同学综合素质均衡，在保持艺术特长的同时，若能在理科上多加钻研，成绩还有很大提升空间。","nextSemesterSuggestions":["加强数学基础训练，做题时养成验算习惯，减少计算错误，重点提升逻辑推理能力。","科学实验操作时更加细心专注，认真记录每一步实验数据。","将涂鸦的创造力转化为课堂笔记的可视化表达，如用思维导图整理知识要点。","继续发挥美术特长，可以尝试参加更高层次的绘画比赛，拓展艺术视野。"]},{"id":"2024009","name":"赵天宇","gender":"男","role":null,"attendance":{"totalDays":100,"absences":4,"lateArrivals":3,"sickLeaves":3,"personalLeaves":1},"homework":{"totalAssignments":120,"submitted":110,"excellentCount":45,"goodCount":45,"passCount":15,"missedCount":10},"examScores":{"thisSemesterFinal":{"chinese":84,"math":89,"english":82,"science":91,"pe":92,"art":80}},"classroomBehavior":{"voluntaryAnswers":30,"calledAnswers":20,"correctRate":0.75,"focusLevel":"中","noteQuality":"良好","groupParticipation":"积极"},"teacherObservations":["本学期进步明显，学习态度有很大改善","对科学实验充满热情，观察细致","体育课积极参与，长跑耐力好","语文作文缺乏文采，但条理清晰","英语单词背诵有进步，但语法还需加强","数学成绩进步较大，说明有学习潜力","有竞争意识，同学进步会激励他更努力"],"coreCompetency":{"knowledge":80,"computationalThinking":82,"readingComprehension":76,"writingExpression":74,"communication":78,"innovation":78,"practice":88},"finalComment":"赵天宇同学是本学期进步最显著的学生之一，学习态度有了很大改善。数学从上学期期末82分提升至89分，单元测试从80分一路进步到89分，充分说明了学习潜力。科学91分，对实验充满热情，观察细致。体育92分，长跑耐力好，积极参与课堂。英语单词背诵有进步，语法还需加强。语文作文条理清晰但缺乏文采。期末复习阶段表现突出，主动找老师答疑，体现了强烈的上进心。有竞争意识，同学的进步会激励他更加努力。作业完成率91.7%，还有提升空间。天宇同学正处于快速上升期，只要保持这份学习热情和积极态度，下学期一定能取得更好的成绩。","nextSemesterSuggestions":["保持本学期的进步势头，继续坚持课后答疑和主动复习的好习惯。","加强语文写作训练，多读优秀作文学习修辞手法，让文章更有文采。","英语语法是薄弱项，建议系统复习语法知识，每天做一组语法练习题。","减少缺勤和迟到，注意身体健康，保证充足的休息时间。","继续保持科学和体育的优势，可以参加校科学兴趣小组，深入探索科学世界。"]},{"id":"2024010","name":"孙雅琪","gender":"女","role":null,"attendance":{"totalDays":100,"absences":2,"lateArrivals":1,"sickLeaves":2,"personalLeaves":0},"homework":{"totalAssignments":120,"submitted":118,"excellentCount":75,"goodCount":35,"passCount":6,"missedCount":2},"examScores":{"thisSemesterFinal":{"chinese":93,"math":90,"english":95,"science":87,"pe":84,"art":91}},"classroomBehavior":{"voluntaryAnswers":40,"calledAnswers":12,"correctRate":0.88,"focusLevel":"高","noteQuality":"优秀","groupParticipation":"积极"},"teacherObservations":["语言表达能力出色，朗读声情并茂","英语口语发音好，喜欢用英语交流","语文作文情感丰富，描写生动","数学应用题有时思路不够清晰","科学理论理解好，但实验操作需加强","性格热情大方，经常主持班级活动","待人真诚，是同学们的好朋友"],"coreCompetency":{"knowledge":88,"computationalThinking":82,"readingComprehension":92,"writingExpression":92,"communication":90,"innovation":85,"practice":80},"finalComment":"孙雅琪同学是班级的语言表达之星和活动主持人。朗读声情并茂，获校朗诵比赛二等奖；英语口语发音标准，喜欢用英语交流，期末英语95分表现出色。语文作文情感丰富、描写生动，93分位居班级前列。本学期成功主持了国庆班会和元旦联欢会，展现了出色的组织和表达能力。性格热情大方，待人真诚，是同学们的好朋友。数学90分，但应用题思路有时不够清晰；科学87分，理论理解好但实验操作需加强。作业完成率98.3%，课堂专注度高，笔记优秀。雅琪同学综合素质优秀，在语言类学科有明显特长，下学期在理科实践方面多加练习会更加全面。","nextSemesterSuggestions":["加强数学应用题训练，多练习画图分析和分步解题，理清解题思路。","科学课多动手参与实验操作，注意实验步骤的规范性和数据记录的准确性。","继续发挥语言特长，可以尝试参加市级朗诵或英语演讲比赛。","加强体育锻炼，特别是耐力项目的训练，争取体育成绩稳步提升。"]},{"id":"2024011","name":"黄俊杰","gender":"男","role":null,"attendance":{"totalDays":100,"absences":6,"lateArrivals":9,"sickLeaves":3,"personalLeaves":3},"homework":{"totalAssignments":120,"submitted":98,"excellentCount":20,"goodCount":35,"passCount":35,"missedCount":22},"examScores":{"thisSemesterFinal":{"chinese":76,"math":83,"english":70,"science":88,"pe":96,"art":78}},"classroomBehavior":{"voluntaryAnswers":12,"calledAnswers":38,"correctRate":0.52,"focusLevel":"低","noteQuality":"较差","groupParticipation":"积极"},"teacherObservations":["体育能力突出，是篮球队核心球员","性格豪爽，有组织能力，球队里是领袖","英语基础非常薄弱，上课听不懂跟不上","语文阅读理解能力不足，作文离题","上课容易分心，经常趴桌子或看窗外","作业应付了事，字迹潦草","对学习缺乏兴趣，但对喜欢的事很专注"],"coreCompetency":{"knowledge":65,"computationalThinking":72,"readingComprehension":58,"writingExpression":55,"communication":78,"innovation":72,"practice":90},"finalComment":"黄俊杰同学在体育方面表现极为突出，是班级篮球队核心球员，获得篮球赛MVP，体育96分名列前茅。性格豪爽，在球队中展现了很强的领导力和组织能力，成功组织班级篮球友谊赛。科学88分，说明具备学习潜力。然而，本学期在学业方面面临较大挑战：英语70分基础薄弱，曾在单元测试中仅获58分；语文76分，阅读理解能力不足，作文存在离题现象。课堂上容易分心，经常趴桌子或看窗外，笔记质量较差。出勤方面问题也较突出，迟到9次、缺勤6次，因连续迟到曾被家长约谈。作业完成率仅81.7%，且字迹潦草。值得肯定的是，经过英语补习后有小幅进步。俊杰同学对喜欢的事很专注，如果能将这份专注力迁移到学业中，一定会有明显进步。","nextSemesterSuggestions":["英语是最薄弱的学科，建议从最基础的音标和常用单词开始补习，每天坚持15分钟听力练习。","提升语文阅读理解能力，每天阅读一篇短文并回答问题，学会找关键词和中心句。","改善课堂行为，上课坐直身体、积极做笔记，必要时可以坐到前排集中注意力。","严格遵守作息时间，杜绝迟到现象，每天提前准备好第二天的学习用品。","将体育中的竞争意识和团队精神运用到学习中，为自己设定每科提升5分的目标。"]},{"id":"2024012","name":"林诗涵","gender":"女","role":"学习委员","attendance":{"totalDays":100,"absences":1,"lateArrivals":0,"sickLeaves":1,"personalLeaves":0},"homework":{"totalAssignments":120,"submitted":120,"excellentCount":98,"goodCount":20,"passCount":2,"missedCount":0},"examScores":{"thisSemesterFinal":{"chinese":96,"math":92,"english":94,"science":90,"pe":86,"art":92}},"classroomBehavior":{"voluntaryAnswers":25,"calledAnswers":15,"correctRate":0.95,"focusLevel":"高","noteQuality":"优秀","groupParticipation":"一般"},"teacherObservations":["学习成绩优异，稳居班级前三","语文阅读理解能力强，作文文笔优美","担任学习委员工作认真负责","性格较为内敛，不善于主动表达","小组活动时倾向于独立完成任务","与好朋友交流较多，但不太和其他同学互动","课间常独自看书或写日记"],"coreCompetency":{"knowledge":93,"computationalThinking":90,"readingComprehension":95,"writingExpression":94,"communication":58,"innovation":86,"practice":86},"finalComment":"林诗涵同学本学期学习成绩优异，稳居班级前三，期末平均分91.7分。语文96分，阅读理解能力强，作文文笔优美，《秋叶》一文荣获年级作文比赛一等奖。数学92分、英语94分，各科表现均衡出色。作业全部按时提交，优秀率高达81.7%，被评为优秀学习委员。担任学习委员工作认真负责，主动帮助整理班级学习资料。但诗涵同学性格较为内敛，课堂上主动发言次数不多，小组活动时倾向于独立完成任务，在12月的一次小组活动中未能很好地分工合作。与好朋友交流较多，但不太和其他同学互动，课间常独自看书或写日记。希望诗涵同学能在保持优异成绩的同时，更多地融入集体，与不同的同学建立友谊。","nextSemesterSuggestions":["在小组活动中尝试担任组长角色，学习分配任务和协调合作，提升团队协作能力。","每天课间主动与不同的同学聊天交流，拓宽社交圈子，培养更开放的性格。","可以将写日记的爱好与同学分享，组织读书写作小组，带动更多同学爱上阅读和写作。","继续保持学业优势，可以尝试参加更多学科竞赛，挑战自我潜能。"]}]};
+
+  // Priority: widget injection > embedded data
+  if (typeof WIDGET_DATA !== 'undefined' && WIDGET_DATA) {
+    init(WIDGET_DATA);
+  } else if (window.__WIDGET_DATA__) {
+    init(window.__WIDGET_DATA__);
+  } else {
+    // Wait briefly for widget injection, then fall back to embedded data
+    var checkData = setInterval(function() {
+      if (typeof WIDGET_DATA !== 'undefined' && WIDGET_DATA) {
+        clearInterval(checkData);
+        init(WIDGET_DATA);
+      } else if (window.__WIDGET_DATA__) {
+        clearInterval(checkData);
+        init(window.__WIDGET_DATA__);
+      }
+    }, 100);
+
+    setTimeout(function() {
+      if (!DATA) {
+        clearInterval(checkData);
+        init(EMBEDDED_DATA);
+      }
+    }, 500);
+  }
+})();
+</script>
+</body>
+</html>
